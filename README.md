@@ -8,7 +8,7 @@ Studenti i učitelé si přes něj nakoupí svačinu pomocí RFID karet a klíč
 
 <!-- ZDE VLOŽ FOTKU CELÉHO PROJEKTU NEBO HLAVNÍ OBRAZOVKY -->
 <!-- Příklad: ![Náhled projektu](img/hlavni_nahled.png) -->
-> 📸 *[MÍSTO PRO FOTKU: Celkový pohled na zapojené Raspberry Pi s deskou Freenove a displejem]*
+<img width="1024" height="768" alt="media_1792747002405_3e8d87df" src="https://github.com/user-attachments/assets/38e0ef22-8e77-4f88-8c25-8fc5b718143b" />
 
 ---
 
@@ -22,7 +22,7 @@ Studenti i učitelé si přes něj nakoupí svačinu pomocí RFID karet a klíč
 - **Kontrola zůstatku a skladu:** Hlídání dostatečného kreditu na účtu a automatické zablokování vyprodaných položek.
 
 <!-- ZDE VLOŽ SCREENSHOT KIOSKU -->
-> 📸 *[MÍSTO PRO OBRÁZEK: Screenshot spuštěného samoobslužného kiosku s nabídkou jídel]*
+<img width="1051" height="683" alt="Snímek obrazovky 2026-10-28 221752" src="https://github.com/user-attachments/assets/dc628665-67f0-47c7-9e27-034af6afbf6d" />
 
 ---
 
@@ -34,7 +34,7 @@ Studenti i učitelé si přes něj nakoupí svačinu pomocí RFID karet a klíč
 - **Statistiky a export:** Přehled prodejů, dobití kreditu i naskladnění s filtrováním podle data, kategorie nebo produktu a exportem do CSV.
 
 <!-- ZDE VLOŽ SCREENSHOT POKLADNY -->
-> 📸 *[MÍSTO PRO OBRÁZEK: Screenshot rozhraní pokladny / dobíjení kreditu]*
+<img width="1133" height="737" alt="Snímek obrazovky 2026-10-28 221429" src="https://github.com/user-attachments/assets/bbe1ef5d-d913-4b0c-a040-739cd2f195b5" />
 
 ---
 
