@@ -1,10 +1,12 @@
-import requests
-import json
-import certifi
-import urllib3
-import time
+from __future__ import annotations
+
 import hashlib
+import time
 from datetime import datetime
+
+import certifi
+import requests
+import urllib3
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -88,10 +90,10 @@ class Database:
             return None
 
     @staticmethod
-    def update_user_balance(chip_uid: str, new_balance: int, name: str = None):
+    def update_user_balance(chip_uid: str, new_balance: int | float, name: str | None = None):
         """Aktualizuje kredit uživatele."""
         try:
-            data = {"balance": new_balance}
+            data = {"balance": round(float(new_balance), 2)}
             if name:
                 data["name"] = name
             _req("PATCH", Database._url(f"users/{chip_uid}"), json=data)
@@ -107,7 +109,7 @@ class Database:
         try:
             res = _req("GET", Database._url("orders"))
             data = res.json()
-            if not data:
+            if not isinstance(data, dict):
                 return {}
             return {k: v for k, v in data.items() if isinstance(v, dict) and v.get("status") == "pending"}
         except Exception as e:
@@ -119,7 +121,8 @@ class Database:
         """Vytvoří novou objednávku ve Firebase."""
         try:
             res = _req("POST", Database._url("orders"), json=order_data)
-            return res.json().get("name")
+            payload = res.json()
+            return payload.get("name") if isinstance(payload, dict) else None
         except Exception as e:
             print(f"Chyba při vytváření objednávky: {e}")
             return None
@@ -139,7 +142,7 @@ class Database:
 
     # --- HISTORIE & STATISTIKY ---
     @staticmethod
-    def log_credit_topup(chip_uid: str, student_name: str, amount: int, cashier_user: str = "admin"):
+    def log_credit_topup(chip_uid: str, student_name: str, amount: int | float, cashier_user: str = "admin"):
         """Zaznamená dobití kreditu do historie."""
         try:
             record = {

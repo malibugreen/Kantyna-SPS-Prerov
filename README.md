@@ -1,42 +1,40 @@
-# 🥪 Školní Samoobslužný Systém Kantýny (Kiosek & Pokladna)
+# 🥪 Školní samoobslužný systém kantýny (Kiosek & Pokladna)
 
-Komplexní systém pro školní bufet / kantýnu navržený pro **Raspberry Pi 5** a výukovou desku **Freenove Projects Board v1.1** (FNK0054).
+Systém pro školní bufet nebo kantýnu postavený na **Raspberry Pi 5** a výukové desce **Freenove Projects Board v1.1** (FNK0054).
 
-Systém umožňuje studentům a učitelům samoobslužný nákup svačin pomocí RFID čipů/karet a obsluze kantýny přehlednou správu skladu, dobíjení kreditu a registraci nových uživatelů.
+Studenti i učitelé si přes něj nakoupí svačinu pomocí RFID karet a klíčenek. Obsluha v pokladně řeší výdej objednávek, sklad, dobíjení kreditu a registraci nových čipů.
 
 ---
 
 <!-- ZDE VLOŽ FOTKU CELÉHO PROJEKTU NEBO HLAVNÍ OBRAZOVKY -->
 <!-- Příklad: ![Náhled projektu](img/hlavni_nahled.png) -->
-<img width="1024" height="768" alt="media_1792747002405_3e8d87df" src="https://github.com/user-attachments/assets/38e0ef22-8e77-4f88-8c25-8fc5b718143b" />
-
+> 📸 *[MÍSTO PRO FOTKU: Celkový pohled na zapojené Raspberry Pi s deskou Freenove a displejem]*
 
 ---
 
 ## ✨ Hlavní funkce
 
-### 1. Samoobslužný Kiosek (`kiosk_app.py`)
-- **Dotykové rozhraní:** Velké, přehledné dlaždice kategorií a produktů s obrázky a cenami.
-- **Košík a objednávka:** Jednoduché přidávání, změna počtu kusů a okamžitý přehled celkové ceny.
-- **Platba RFID čipem:** Okamžité zaplacení pouhým přiložením karty nebo klíčenky k RFID čtečce.
-- **Zvuková odezva:** Pípnutí aktivním bzučákem na desce při úspěšném načtení a platbě.
-- **Kontrola zůstatku:** Upozornění v případě nedostatku kreditu na účtu.
+### 1. Samoobslužný kiosek (`kiosk_app.py`)
+- **Dotykové rozhraní:** Velké karty produktů s obrázky, cenou a filtrováním podle kategorií.
+- **Košík a objednávka:** Přidávání položek do košíku, jeho vysypání a přehled celkové ceny.
+- **Platba RFID čipem:** Zaplacení přiložením karty nebo klíčenky ke čtečce.
+- **Zvuková odezva:** Krátké pípnutí aktivním bzučákem na desce při načtení čipu.
+- **Kontrola zůstatku a skladu:** Hlídání dostatečného kreditu na účtu a automatické zablokování vyprodaných položek.
 
 <!-- ZDE VLOŽ SCREENSHOT KIOSKU -->
-<img width="1051" height="683" alt="Snímek obrazovky 2026-10-28 221752" src="https://github.com/user-attachments/assets/dc628665-67f0-47c7-9e27-034af6afbf6d" />
-
+> 📸 *[MÍSTO PRO OBRÁZEK: Screenshot spuštěného samoobslužného kiosku s nabídkou jídel]*
 
 ---
 
 ### 2. Pokladna pro obsluhu (`cashier_app.py`)
-- **Dobíjení kreditu:** Rychlé přiložení čipu a dobití hotovosti (předvolená tlačítka +50, +100, +200 Kč nebo vlastní částka).
-- **Automatická registrace nového čipu:** Pokud systém načte neznámý čip, okamžitě otevře dialog pro založení nového zákazníka (jméno, příjmení, počáteční vklad).
-- **Správa skladu a produktů:** Přidávání nových položek, úprava cen, stavu zásob a nahrávání obrázků.
-- **Přehled historie:** Záznamy o provedených platbách a dobitích kreditu.
+- **Přihlášení obsluhy:** Přístup chráněný uživatelským jménem a heslem.
+- **Živé objednávky:** Přehled nových objednávek z kiosku s odznakem počtu čekajících položek a potvrzením výdeje.
+- **Dobíjení kreditu a registrace čipů:** Přiložení čipu a dobití hotovosti (+50, +100, +200, +500 Kč nebo vlastní částka), případně registrace nového zákazníka přes registrační okno.
+- **Správa zboží a skladu:** Přidávání a úprava produktů, správa kategorií, nahrávání fotek a rychlá změna počtu kusů na skladě.
+- **Statistiky a export:** Přehled prodejů, dobití kreditu i naskladnění s filtrováním podle data, kategorie nebo produktu a exportem do CSV.
 
 <!-- ZDE VLOŽ SCREENSHOT POKLADNY -->
-<img width="1133" height="737" alt="Snímek obrazovky 2026-10-28 221429" src="https://github.com/user-attachments/assets/bbe1ef5d-d913-4b0c-a040-739cd2f195b5" />
-
+> 📸 *[MÍSTO PRO OBRÁZEK: Screenshot rozhraní pokladny / dobíjení kreditu]*
 
 ---
 
@@ -45,10 +43,10 @@ Systém umožňuje studentům a učitelům samoobslužný nákup svačin pomocí
 - **Počítač:** Raspberry Pi 5 (podporováno i Raspberry Pi 4 / 3)
 - **Výuková deska:** Freenove Projects Board v1.1
 - **RFID čtečka:** RC522 (komunikace po sběrnici SPI `/dev/spidev0.0`)
-- **Zvuková signalizace:** Integrovaný aktivní bzučák na desce (GPIO 12, přepínač č. 3)
+- **Zvuková signalizace:** Aktivní bzučák na desce (GPIO 12, přepínač č. 3)
 - **Identifikátory:** 13.56 MHz RFID karty a klíčenky (Mifare Classic)
 
-> ⚠️ **Důležité nastavení desky Freenove:**  
+> ⚠️ **Nastavení desky Freenove:**  
 > Na červeném přepínači funkcí (*Function Selection*) přepněte páčku **č. 3 (Active Buzzer)** nahoru do polohy **ON**.
 
 ---
@@ -56,18 +54,18 @@ Systém umožňuje studentům a učitelům samoobslužný nákup svačin pomocí
 ## 🚀 Instalace a první nastavení
 
 ### Krok 1: Povolení rozhraní SPI na Raspberry Pi
-Aby deska mohla komunikovat s RFID čtečkou, musí být v systému zapnutá sběrnice SPI:
+Aby deska komunikovala s RFID čtečkou, musí být v systému zapnutá sběrnice SPI:
 1. V terminálu Raspberry Pi spusťte konfiguraci:
    ```bash
    sudo raspi-config
    ```
 2. Zvolte **Interface Options** -> **SPI**.
-3. Na dotaz pro zapnutí vyberte **Yes** a potvrďte **Finish**.
+3. Vyberte **Yes** a potvrďte **Finish**.
 
 ---
 
-### Krok 2: Automatická instalace závislostí
-Ve složce `install/` jsou připravené automatické skripty, které samy nainstalují vše potřebné (systémový Tkinter, PIL i knihovny pro Python):
+### Krok 2: Instalace závislostí
+Ve složce `install/` jsou připravené skripty, které nainstalují potřebné knihovny (Tkinter, Pillow a další balíčky pro Python):
 
 - **Na Raspberry Pi / Linuxu:**
   V terminálu přejděte do složky projektu a spusťte:
@@ -76,7 +74,7 @@ Ve složce `install/` jsou připravené automatické skripty, které samy nainst
   ```
 
 - **Na počítači s Windows (pro testování):**
-  Stačí dvakrát kliknout na soubor:
+  Dvakrát klikněte na soubor:
   ```text
   install/install_windows.bat
   ```
@@ -85,8 +83,8 @@ Ve složce `install/` jsou připravené automatické skripty, které samy nainst
 
 ## 🎮 Spuštění aplikací
 
-### 1. Rychlé spuštění přes připravené skripty (Doporučeno)
-V kořenové složce jsou nachystané spouštěcí skripty, které si samy ohlídají správnou cestu i prostředí:
+### 1. Rychlé spuštění přes skripty (Doporučeno)
+V hlavní složce jsou spouštěcí skripty, které si samy nastaví pracovní cestu:
 - **Samoobslužný kiosek:**
   ```bash
   ./spustit_kiosek.sh
@@ -95,7 +93,7 @@ V kořenové složce jsou nachystané spouštěcí skripty, které si samy ohlí
   ```bash
   ./spustit_pokladna.sh
   ```
-*(Případně na ně můžete na Raspberry Pi v grafickém správci souborů jen dvakrát kliknout a zvolit „Spustit v terminálu“).*
+*(Na Raspberry Pi na ně lze v grafickém správci souborů jen dvakrát kliknout a zvolit „Spustit v terminálu“.)*
 
 ---
 
@@ -115,18 +113,18 @@ V kořenové složce jsou nachystané spouštěcí skripty, které si samy ohlí
 
 ---
 
-### 3. Spouštění přes ikony na Ploše
-Ve složce `utilities/` jsou připravené zástupci pro plochu:
+### 3. Spouštění přes ikony na ploše
+Ve složce `utilities/` jsou připravení zástupci pro plochu:
 - `Spustit_Kiosek.desktop`
 - `Spustit_Pokladna.desktop`
 
-Stačí je zkopírovat na plochu Raspberry Pi a aplikace lze spouštět přímo dvojklikem.
+Stačí je zkopírovat na plochu Raspberry Pi a spouštět dvojklikem.
 
 ---
 
-## 🧪 Testovací režim (bez připojeného HW na PC)
-Pokud chcete aplikaci vyzkoušet na běžném notebooku/PC bez připojeného Raspberry Pi:
+## 🧪 Testovací režim (bez připojeného hardwaru na PC)
+Pro vyzkoušení na běžném notebooku nebo PC bez Raspberry Pi slouží testovací verze:
 - **Testovací kiosek:** `python TEST_kiosk_app.py`
 - **Testovací pokladna:** `python TEST_cashier_app.py`
 
-Tyto verze obsahují tlačítka pro simulaci přiložení RFID čipu a nevyžadují žádný fyzický hardware.
+Obsahují tlačítka pro simulaci přiložení RFID čipu a nevyžadují žádný fyzický hardware.

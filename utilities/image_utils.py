@@ -77,7 +77,7 @@ def process_and_save_product_image(source_path: str, product_name: str) -> tuple
 
 def load_ctk_image(item_data: dict, display_size: tuple[int, int]) -> ctk.CTkImage | None:
     """
-    Načte obrázek jako CTkImage se zaoblenými rohy.
+    Načte obrázek jako CTkImage se zaoblenými rohy a bezpečně zavře souborový handle.
     """
     local_rel = item_data.get("image_path")
     pil_img = None
@@ -86,7 +86,8 @@ def load_ctk_image(item_data: dict, display_size: tuple[int, int]) -> ctk.CTkIma
         full_path = os.path.join(BASE_DIR, local_rel)
         if os.path.exists(full_path):
             try:
-                pil_img = Image.open(full_path)
+                with Image.open(full_path) as opened:
+                    pil_img = opened.convert("RGBA")
             except Exception:
                 pass
 
@@ -95,39 +96,41 @@ def load_ctk_image(item_data: dict, display_size: tuple[int, int]) -> ctk.CTkIma
         if b64_str:
             try:
                 raw_data = base64.b64decode(b64_str)
-                pil_img = Image.open(io.BytesIO(raw_data))
+                with Image.open(io.BytesIO(raw_data)) as opened:
+                    pil_img = opened.convert("RGBA")
                 target_rel = local_rel or f"product_images/{sanitize_filename(item_data.get('name', 'item'))}.png"
                 save_p = os.path.join(BASE_DIR, target_rel)
+                os.makedirs(os.path.dirname(save_p), exist_ok=True)
                 pil_img.save(save_p, format="PNG")
             except Exception:
                 pass
 
     if pil_img:
+        if pil_img.size != display_size:
+            pil_img = pil_img.resize(display_size, Image.Resampling.LANCZOS)
         pil_img = apply_rounded_corners(pil_img, radius_ratio=0.14)
         return ctk.CTkImage(light_image=pil_img, dark_image=pil_img, size=display_size)
 
     return None
 
+
 def create_badge_image(count: int, diameter: int = 18) -> ctk.CTkImage:
     """
-    Vygeneruje dokonale kulatý červený odznak s bílým číslem
-    a 100% průhledným pozadím (žádné černé rohy ani rámečky).
+    Vygeneruje kulatý červený odznak s bílým číslem a průhledným pozadím.
     """
     scale = 4
     size = diameter * scale
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    # Červený vyhlazený kruh (#dc3545)
-    draw.ellipse((0, 0, size - 1, size - 1), fill=(220, 53, 69, 255))
+    # Červený vyhlazený kruh z grafitové palety (#c23438)
+    draw.ellipse((0, 0, size - 1, size - 1), fill=(194, 52, 56, 255))
 
-    # Zmenšení pro dokonalé vyhlazení hran (anti-aliasing)
+    # Zmenšení pro vyhlazení hran (anti-aliasing)
     img = img.resize((diameter, diameter), Image.Resampling.LANCZOS)
     draw_small = ImageDraw.Draw(img)
 
-    # Vykreslení čísla doprostřed
     text = str(count)
-    # Zjednodušené centrování
     bbox = draw_small.textbbox((0, 0), text)
     tw = bbox[2] - bbox[0]
     th = bbox[3] - bbox[1]

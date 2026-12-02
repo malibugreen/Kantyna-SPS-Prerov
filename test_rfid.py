@@ -29,7 +29,6 @@ except Exception:
 
 def beep():
     """Kratke pipnutie pri uspesnom nacitani cipu."""
-    global buzzer_device
     if buzzer_device:
         try:
             buzzer_device.on()
@@ -92,13 +91,13 @@ try:
         if status == reader.MI_OK:
             # Nacitanie UID
             (status, uid) = reader.MFRC522_Anticoll()
-            if status == reader.MI_OK:
+            if status == reader.MI_OK and uid and len(uid) >= 4:
                 # Formatovanie UID
                 uid_str = "".join([f"{x:02X}" for x in uid[:4]])
                 uid_dec = "-".join([str(x) for x in uid[:4]])
                 
                 print("--------------------------------------------------")
-                print(f" [BINGO!] NACTEN CIP! -> PIP!")
+                print(" [BINGO!] NACTEN CIP! -> PIP!")
                 print(f" -> HEX UID : {uid_str}")
                 print(f" -> DEC UID : {uid_dec}")
                 print("--------------------------------------------------\n")
@@ -110,4 +109,9 @@ try:
                 time.sleep(1.5)
         time.sleep(0.1)
 except KeyboardInterrupt:
+    if buzzer_device:
+        try:
+            buzzer_device.close()
+        except Exception:
+            pass
     print("\nTest ukonceny.")

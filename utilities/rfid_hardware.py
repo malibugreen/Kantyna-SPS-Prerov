@@ -81,6 +81,11 @@ class RFIDHardwareReader:
                 time.sleep(0.4)
 
     @staticmethod
+    def beep_async():
+        """Spustí pípnutí v daemon vlákně, aby neblokovalo hlavní GUI smyčku."""
+        threading.Thread(target=RFIDHardwareReader.beep_success, daemon=True).start()
+
+    @staticmethod
     def beep_success():
         """Univerzální pípnutí bzučákem funkční na RPi 5, RPi 4 i starších kitech.
         Freenove Projects Board v1.1 má Active Buzzer na GPIO 12 (přepínač 3)."""
