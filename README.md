@@ -1,6 +1,6 @@
 # 🥪 Školní samoobslužný systém kantýny (Kiosek & Pokladna)
 
-Systém pro školní bufet nebo kantýnu postavený na **Raspberry Pi 5** a výukové desce **Freenove Projects Board v1.1** (FNK0054).
+Systém pro školní bufet nebo kantýnu postavený na **Raspberry Pi 3 Model B** (kompatibilní i s RPi 4 / 5), nepájivém poli s redukcí **T-Cobbler Plus** a čtečce **RFID-RC522**.
 
 Studenti i učitelé si přes něj nakoupí svačinu pomocí RFID karet a klíčenek. Obsluha v pokladně řeší výdej objednávek, sklad, dobíjení kreditu a registraci nových čipů.
 
@@ -8,7 +8,7 @@ Studenti i učitelé si přes něj nakoupí svačinu pomocí RFID karet a klíč
 
 <!-- ZDE VLOŽ FOTKU CELÉHO PROJEKTU NEBO HLAVNÍ OBRAZOVKY -->
 <!-- Příklad: ![Náhled projektu](img/hlavni_nahled.png) -->
-<img width="1024" height="768" alt="media_1792747002405_3e8d87df" src="https://github.com/user-attachments/assets/38e0ef22-8e77-4f88-8c25-8fc5b718143b" />
+> 📸 *[MÍSTO PRO FOTKU: Celkový pohled na zapojené Raspberry Pi 3B s nepájivým polem, čtečkou RC522 a bzučákem]*
 
 ---
 
@@ -18,11 +18,11 @@ Studenti i učitelé si přes něj nakoupí svačinu pomocí RFID karet a klíč
 - **Dotykové rozhraní:** Velké karty produktů s obrázky, cenou a filtrováním podle kategorií.
 - **Košík a objednávka:** Přidávání položek do košíku, jeho vysypání a přehled celkové ceny.
 - **Platba RFID čipem:** Zaplacení přiložením karty nebo klíčenky ke čtečce.
-- **Zvuková odezva:** Krátké pípnutí aktivním bzučákem na desce při načtení čipu.
+- **Zvuková odezva:** Krátké pípnutí aktivním bzučákem při načtení čipu.
 - **Kontrola zůstatku a skladu:** Hlídání dostatečného kreditu na účtu a automatické zablokování vyprodaných položek.
 
 <!-- ZDE VLOŽ SCREENSHOT KIOSKU -->
-<img width="1051" height="683" alt="Snímek obrazovky 2026-10-28 221752" src="https://github.com/user-attachments/assets/dc628665-67f0-47c7-9e27-034af6afbf6d" />
+> 📸 *[MÍSTO PRO OBRÁZEK: Screenshot spuštěného samoobslužného kiosku s nabídkou jídel]*
 
 ---
 
@@ -34,20 +34,33 @@ Studenti i učitelé si přes něj nakoupí svačinu pomocí RFID karet a klíč
 - **Statistiky a export:** Přehled prodejů, dobití kreditu i naskladnění s filtrováním podle data, kategorie nebo produktu a exportem do CSV.
 
 <!-- ZDE VLOŽ SCREENSHOT POKLADNY -->
-<img width="1133" height="737" alt="Snímek obrazovky 2026-10-28 221429" src="https://github.com/user-attachments/assets/bbe1ef5d-d913-4b0c-a040-739cd2f195b5" />
+> 📸 *[MÍSTO PRO OBRÁZEK: Screenshot rozhraní pokladny / dobíjení kreditu]*
 
 ---
 
 ## 🛠️ Použitý hardware
 
-- **Počítač:** Raspberry Pi 5 (podporováno i Raspberry Pi 4 / 3)
-- **Výuková deska:** Freenove Projects Board v1.1
-- **RFID čtečka:** RC522 (komunikace po sběrnici SPI `/dev/spidev0.0`)
-- **Zvuková signalizace:** Aktivní bzučák na desce (GPIO 12, přepínač č. 3)
-- **Identifikátory:** 13.56 MHz RFID karty a klíčenky (Mifare Classic)
+- **Počítač:** Raspberry Pi 3 Model B v1.2 (podporováno i Raspberry Pi 4 / 5)
+- **Propojení:** Nepájivé pole (breadboard), T-Cobbler Plus se 40pinovým plochým kabelem a propojovací vodiče male-to-male
+- **RFID čtečka:** Modul RFID-RC522 (komunikace po sběrnici SPI `/dev/spidev0.0`)
+- **Zvuková signalizace:** Aktivní piezoelektrický bzučák připojený na **GPIO 12** (`+`) a **GND** (`-`)
+- **Identifikátory:** 13,56 MHz RFID karty a klíčenky (Mifare Classic)
 
-> ⚠️ **Nastavení desky Freenove:**  
-> Na červeném přepínači funkcí (*Function Selection*) přepněte páčku **č. 3 (Active Buzzer)** nahoru do polohy **ON**.
+### Zapojení pinů (T-Cobbler Plus → RC522 & bzučák)
+
+| Součástka / Pin | Pin na T-Cobbleru (RPi) | Poznámka |
+| :--- | :--- | :--- |
+| **RC522 `3.3V`** | `3.3V` | Nikdy nepřipojovat na `5.0V` |
+| **RC522 `RST`** | `3V3` | Drží čtečku zapnutou |
+| **RC522 `GND`** | `GND` | Společná zem |
+| **RC522 `SDA`** | `CE0` (GPIO 8) | Chip Select pro SPI (ne I2C `SDA`) |
+| **RC522 `SCK`** | `SCLK` (GPIO 11) | Hodinový signál SPI |
+| **RC522 `MOSI`** | `MOSI` (GPIO 10) | Data do čtečky |
+| **RC522 `MISO`** | `MISO` (GPIO 9) | Data ze čtečky |
+| **Bzučák `+` (delší)** | `#12` (GPIO 12) | Doporučený ochranný rezistor 100–220 Ω |
+| **Bzučák `-` (kratší)** | `GND` | Společná zem |
+
+> 📸 *[MÍSTO PRO OBRÁZEK: Schéma zapojení z Cirkit Designeru]*
 
 ---
 
