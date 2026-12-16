@@ -63,7 +63,6 @@ Studenti i učitelé si přes něj nakoupí svačinu pomocí RFID karet a klíč
 | **Bzučák `+` (delší)** | `#12` (GPIO 12) | Doporučený ochranný rezistor 100–220 Ω |
 | **Bzučák `-` (kratší)** | `GND` | Společná zem |
 
-> 📸 *[MÍSTO PRO OBRÁZEK: Schéma zapojení z Cirkit Designeru]*
 
 ---
 
