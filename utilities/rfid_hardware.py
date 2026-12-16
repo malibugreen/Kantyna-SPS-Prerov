@@ -8,9 +8,10 @@ import time
 import os
 import sys
 
-# Pre Raspberry Pi 5 explicitne nastavime spravny gpiochip (RP1 = gpiochip4),
-# aby kniznica nehladala neexistujuci chip 0 a nevypisovala Fallback warning.
-os.environ.setdefault("GPIOZERO_PIN_FACTORY", "rpigpio" if not os.path.exists("/dev/gpiochip4") else "lgpio")
+# Pro Raspberry Pi 5 (čip RP1 = /dev/gpiochip4) nastavíme lgpio;
+# na Raspberry Pi 3/4 necháme gpiozero vybrat nejlepší dostupný ovladač.
+if os.path.exists("/dev/gpiochip4"):
+    os.environ.setdefault("GPIOZERO_PIN_FACTORY", "lgpio")
 
 current_dir = os.path.dirname(os.path.abspath(__file__))
 if current_dir not in sys.path:
@@ -63,6 +64,13 @@ class RFIDHardwareReader:
     def _scan_loop(self):
         while self.is_running:
             try:
+                # Pokud se čtečka krátce odpojila/resetovala (např. pohybem v poli),
+                # zkontrolujeme registry (včetně ochrany proti 0xFF při plovoucím MISO) a znovu inicializujeme.
+                tx_ctrl = self._reader.Read_MFRC522(self._reader.TxControlReg)
+                tx_auto = self._reader.Read_MFRC522(self._reader.TxAutoReg)
+                if (tx_ctrl & 0x03) != 0x03 or tx_ctrl == 0xFF or tx_auto != 0x40:
+                    self._reader.MFRC522_Init()
+
                 status, _ = self._reader.MFRC522_Request(self._reader.PICC_REQIDL)
                 if status == self._reader.MI_OK:
                     status, uid = self._reader.MFRC522_Anticoll()
@@ -120,15 +128,14 @@ class RFIDHardwareReader:
         except Exception:
             pass
 
-        # 3. RPi.GPIO záloha pro starší modely
+        # 3. RPi.GPIO záloha pro starší modely (pouze pin 12)
         try:
             import RPi.GPIO as GPIO
             GPIO.setwarnings(False)
             GPIO.setmode(GPIO.BCM)
-            for pin in [12, 17]:
-                GPIO.setup(pin, GPIO.OUT)
-                GPIO.output(pin, GPIO.HIGH)
-                time.sleep(0.1)
-                GPIO.output(pin, GPIO.LOW)
+            GPIO.setup(buzzer_pin, GPIO.OUT)
+            GPIO.output(buzzer_pin, GPIO.HIGH)
+            time.sleep(0.12)
+            GPIO.output(buzzer_pin, GPIO.LOW)
         except Exception:
             pass

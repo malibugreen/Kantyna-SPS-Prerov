@@ -8,9 +8,10 @@ import sys
 import os
 import time
 
-# Pre Raspberry Pi 5 explicitne nastavime spravny gpiochip (RP1 = gpiochip4),
-# aby kniznica nehladala neexistujuci chip 0 a nevypisovala Fallback warning.
-os.environ.setdefault("GPIOZERO_PIN_FACTORY", "rpigpio" if not os.path.exists("/dev/gpiochip4") else "lgpio")
+# Pro Raspberry Pi 5 (čip RP1 = /dev/gpiochip4) nastavíme lgpio;
+# na Raspberry Pi 3/4 necháme gpiozero vybrat nejlepší dostupný ovladač.
+if os.path.exists("/dev/gpiochip4"):
+    os.environ.setdefault("GPIOZERO_PIN_FACTORY", "lgpio")
 
 # Zaistenie importu z priecinka utilities
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -86,6 +87,12 @@ except Exception as e:
 
 try:
     while True:
+        # Auto-obnova po případném krátkém výpadku kontaktu / resetu čtečky
+        tx_ctrl = reader.Read_MFRC522(reader.TxControlReg)
+        tx_auto = reader.Read_MFRC522(reader.TxAutoReg)
+        if (tx_ctrl & 0x03) != 0x03 or tx_ctrl == 0xFF or tx_auto != 0x40:
+            reader.MFRC522_Init()
+
         # Hladanie cipu v dosahu
         (status, TagType) = reader.MFRC522_Request(reader.PICC_REQIDL)
         if status == reader.MI_OK:
