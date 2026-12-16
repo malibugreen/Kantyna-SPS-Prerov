@@ -8,8 +8,7 @@ Studenti i učitelé si přes něj nakoupí svačinu pomocí RFID karet a klíč
 
 <!-- ZDE VLOŽ FOTKU CELÉHO PROJEKTU NEBO HLAVNÍ OBRAZOVKY -->
 <!-- Příklad: ![Náhled projektu](img/hlavni_nahled.png) -->
-<img width="4032" height="3024" alt="IMG_2995" src="https://github.com/user-attachments/assets/4793a183-da4e-49ab-aaaa-b17989a6f8d1" />
-
+> 📸 *[MÍSTO PRO FOTKU: Celkový pohled na zapojené Raspberry Pi 3B s nepájivým polem, čtečkou RC522 a bzučákem]*
 
 ---
 
@@ -23,8 +22,7 @@ Studenti i učitelé si přes něj nakoupí svačinu pomocí RFID karet a klíč
 - **Kontrola zůstatku a skladu:** Hlídání dostatečného kreditu na účtu a automatické zablokování vyprodaných položek.
 
 <!-- ZDE VLOŽ SCREENSHOT KIOSKU -->
-<img width="1063" height="777" alt="image" src="https://github.com/user-attachments/assets/97a36b36-7bab-4d03-bbf6-767d0a09d4b8" />
-
+> 📸 *[MÍSTO PRO OBRÁZEK: Screenshot spuštěného samoobslužného kiosku s nabídkou jídel]*
 
 ---
 
@@ -36,8 +34,7 @@ Studenti i učitelé si přes něj nakoupí svačinu pomocí RFID karet a klíč
 - **Statistiky a export:** Přehled prodejů, dobití kreditu i naskladnění s filtrováním podle data, kategorie nebo produktu a exportem do CSV.
 
 <!-- ZDE VLOŽ SCREENSHOT POKLADNY -->
-<img width="1135" height="741" alt="image" src="https://github.com/user-attachments/assets/9ec49ed4-ec3b-4796-8ee4-b8959a57553a" />
-
+> 📸 *[MÍSTO PRO OBRÁZEK: Screenshot rozhraní pokladny / dobíjení kreditu]*
 
 ---
 
@@ -62,7 +59,6 @@ Studenti i učitelé si přes něj nakoupí svačinu pomocí RFID karet a klíč
 | **RC522 `MISO`** | `MISO` (GPIO 9) | Data ze čtečky |
 | **Bzučák `+` (delší)** | `#12` (GPIO 12) | Doporučený ochranný rezistor 100–220 Ω |
 | **Bzučák `-` (kratší)** | `GND` | Společná zem |
-
 
 ---
 
@@ -125,15 +121,6 @@ V hlavní složce jsou spouštěcí skripty, které si samy nastaví pracovní c
   ```bash
   python3 test_rfid.py
   ```
-
----
-
-### 3. Spouštění přes ikony na ploše
-Ve složce `utilities/` jsou připravení zástupci pro plochu:
-- `Spustit_Kiosek.desktop`
-- `Spustit_Pokladna.desktop`
-
-Stačí je zkopírovat na plochu Raspberry Pi a spouštět dvojklikem.
 
 ---
 
